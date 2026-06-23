@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend · Frontend UI UX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/frontend.css">
+    <style>
+        .section-wrap { width: min(1120px, calc(100% - 32px)); margin: 48px auto 0; }
+        .section-title { font-size: clamp(1.5rem,3vw,2rem); font-weight:900; letter-spacing:-0.03em; color:#f1f5f9; margin:0 0 8px; }
+        .section-sub { color:#64748b; margin:0 0 28px; line-height:1.7; }
+
+        .code-examples { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:28px; }
+        .code-card { border-radius:12px; overflow:hidden; border:1px solid rgba(59,69,99,0.5); }
+        .code-card-header { display:flex; align-items:center; gap:10px; padding:12px 16px; font-weight:700; font-size:0.85rem; }
+        .code-card-header .dot { width:10px; height:10px; border-radius:50%; }
+        .code-card:nth-child(1) .code-card-header { background:rgba(249,115,22,0.15); color:#fb923c; }
+        .code-card:nth-child(2) .code-card-header { background:rgba(6,182,212,0.15); color:#22d3ee; }
+        .code-card:nth-child(3) .code-card-header { background:rgba(245,158,11,0.15); color:#fbbf24; }
+        .code-card:nth-child(1) .dot { background:#fb923c; }
+        .code-card:nth-child(2) .dot { background:#22d3ee; }
+        .code-card:nth-child(3) .dot { background:#fbbf24; }
+        .code-block { background:#0d1117; padding:16px; font-family:'Courier New',monospace; font-size:0.78rem; line-height:1.7; color:#e2e8f0; overflow-x:auto; }
+        .code-block .tag  { color:#7dd3fc; }
+        .code-block .attr { color:#93c5fd; }
+        .code-block .val  { color:#86efac; }
+        .code-block .sel  { color:#c4b5fd; }
+        .code-block .prop { color:#7dd3fc; }
+        .code-block .num  { color:#fbbf24; }
+        .code-block .kw   { color:#f472b6; }
+        .code-block .fn   { color:#fde68a; }
+        .code-block .str  { color:#86efac; }
+        .code-block .cmt  { color:#475569; }
+
+        .semantic-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:20px; }
+        .semantic-box { border-radius:12px; border:1px solid rgba(59,69,99,0.5); overflow:hidden; }
+        .semantic-box h4 { margin:0; padding:10px 16px; font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; }
+        .semantic-box.bad h4  { background:rgba(239,68,68,0.15); color:#fca5a5; }
+        .semantic-box.good h4 { background:rgba(34,197,94,0.15); color:#86efac; }
+        .semantic-inner { padding:14px 16px; background:#0d1117; font-family:monospace; font-size:0.78rem; line-height:1.8; }
+        .semantic-inner .bad-tag  { color:#f87171; }
+        .semantic-inner .good-tag { color:#4ade80; }
+        .semantic-inner .neutral  { color:#94a3b8; }
+
+        .responsive-diagram { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px; }
+        .device-card { padding:24px 16px; border-radius:12px; border:1px solid rgba(59,69,99,0.5); background:rgba(14,22,42,0.9); text-align:center; }
+        .device-icon { font-size:2.5rem; margin-bottom:10px; }
+        .device-card h4 { color:#f1f5f9; margin:0 0 6px; font-size:1rem; }
+        .device-card p  { color:#64748b; font-size:0.85rem; margin:0 0 12px; line-height:1.5; }
+        .device-badge { display:inline-block; padding:3px 10px; border-radius:30px; font-size:0.72rem; font-weight:700; }
+        .device-card:nth-child(1) .device-badge { background:rgba(37,99,235,0.15); color:#60a5fa; }
+        .device-card:nth-child(2) .device-badge { background:rgba(139,92,246,0.15); color:#c4b5fd; }
+        .device-card:nth-child(3) .device-badge { background:rgba(249,115,22,0.15); color:#fb923c; }
+
+        .frameworks-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:24px; }
+        .fw-card { padding:22px; border-radius:12px; border:1px solid rgba(59,69,99,0.5); background:rgba(14,22,42,0.9); }
+        .fw-card-top { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+        .fw-badge { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.2rem; font-weight:900; }
+        .fw-react   { background:rgba(6,182,212,0.15); color:#22d3ee; }
+        .fw-vue     { background:rgba(74,222,128,0.15); color:#4ade80; }
+        .fw-angular { background:rgba(239,68,68,0.15); color:#f87171; }
+        .fw-svelte  { background:rgba(249,115,22,0.15); color:#fb923c; }
+        .fw-card h4 { color:#f1f5f9; margin:0; font-size:1rem; }
+        .fw-card p  { color:#64748b; margin:4px 0 12px; font-size:0.85rem; line-height:1.6; }
+        .fw-tags    { display:flex; flex-wrap:wrap; gap:6px; }
+        .fw-tag { padding:2px 9px; border-radius:20px; font-size:0.72rem; font-weight:700; background:rgba(37,99,235,0.12); color:#93c5fd; border:1px solid rgba(37,99,235,0.2); }
+
+        .perf-list { display:grid; gap:12px; margin-top:20px; }
+        .perf-item { display:flex; gap:14px; align-items:flex-start; padding:16px; border-radius:10px; border:1px solid rgba(59,69,99,0.4); background:rgba(14,22,42,0.6); }
+        .perf-num { min-width:32px; height:32px; background:linear-gradient(135deg,#2563eb,#7c3aed); border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:0.85rem; color:white; }
+        .perf-item h5 { color:#f1f5f9; margin:0 0 4px; font-size:0.95rem; }
+        .perf-item p  { color:#64748b; margin:0; font-size:0.85rem; line-height:1.5; }
+
+        @media(max-width:820px){ .code-examples,.frameworks-grid,.semantic-grid,.responsive-diagram{ grid-template-columns:1fr; } }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+    <nav class="navbar" aria-label="Navegacion principal">
+        <a class="brand" href="../index.html"><span class="brand-mark">F</span><span>Frontend UI UX</span></a>
+        <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <ul class="nav-menu">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a class="active" href="frontend.html">Frontend</a></li>
+            <li><a href="ux.html">UX</a></li>
+            <li><a href="ui.html">UI</a></li>
+            <li><a href="colores.html">Colores</a></li>
+        </ul>
+    </nav>
+    </header>
+
+    <main>
+        <section class="page-hero frontend-hero">
+            <div>
+                <p class="eyebrow">&#128187; HTML · CSS · JavaScript</p>
+                <h1>Frontend</h1>
+                <p>El frontend es todo lo que la persona ve y con lo que interactúa en una página web. Une estructura, estilo y comportamiento para construir experiencias funcionales y agradables de usar.</p>
+            </div>
+        </section>
+
+        <section class="content-grid">
+            <div class="main-copy">
+                <h2>¿Qué es el frontend?</h2>
+                <p>El frontend es la capa visible de una aplicación web, la parte con la que el usuario interactúa directamente en el navegador. Se construye combinando tres tecnologías que trabajan en conjunto: HTML para la estructura del contenido, CSS para la apariencia visual y JavaScript para el comportamiento dinámico.</p>
+                <p>Un buen desarrollo frontend no solo se ve bien, también responde rápido, se adapta a distintos dispositivos y guía al usuario de forma clara hacia lo que necesita hacer. Es el punto de encuentro entre el diseño y la programación.</p>
+                <div class="tech-list">
+                    <div><strong>HTML — HyperText Markup Language</strong><p>Define la estructura y el significado semántico del contenido: títulos, párrafos, listas, formularios, imágenes y enlaces. Es el esqueleto de cualquier página web.</p></div>
+                    <div><strong>CSS — Cascading Style Sheets</strong><p>Controla la apariencia: colores, tipografías, espaciados, animaciones y diseño responsivo con Flexbox y Grid. Transforma el esqueleto en una experiencia visual.</p></div>
+                    <div><strong>JavaScript — El lenguaje del navegador</strong><p>Agrega interactividad: validaciones de formularios, animaciones, carga dinámica de datos desde servidores y actualización en tiempo real sin recargar la página.</p></div>
+                </div>
+            </div>
+            <aside class="side-panel">
+                <h2>Buenas prácticas</h2>
+                <ul>
+                    <li>Usar HTML semántico para mejorar accesibilidad y SEO.</li>
+                    <li>Separar estructura, estilo y comportamiento en archivos propios.</li>
+                    <li>Diseñar pensando primero en dispositivos móviles (Mobile First).</li>
+                    <li>Optimizar imágenes y recursos para tiempos de carga rápidos.</li>
+                    <li>Probar el sitio en distintos navegadores y tamaños de pantalla.</li>
+                    <li>Usar variables CSS (custom properties) para mantener consistencia.</li>
+                    <li>Validar el HTML con herramientas como W3C Validator.</li>
+                    <li>Minimizar el uso de librerías externas innecesarias.</li>
+                </ul>
+            </aside>
+        </section>
+
+        <!-- EJEMPLOS DE CÓDIGO -->
+        <section class="section-wrap">
+            <h2 class="section-title">Ejemplos de código</h2>
+            <p class="section-sub">Así se ve cada tecnología en la práctica. HTML estructura, CSS estiliza, JavaScript hace todo dinámico.</p>
+            <div class="code-examples">
+                <div class="code-card">
+                    <div class="code-card-header"><span class="dot"></span> HTML — Estructura</div>
+                    <div class="code-block">
+<span class="cmt">&lt;!-- Formulario semántico --&gt;</span>
+<span class="tag">&lt;form</span> <span class="attr">action</span>=<span class="val">"/login"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="val">"email"</span><span class="tag">&gt;</span>
+    Correo electrónico
+  <span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;input</span>
+    <span class="attr">type</span>=<span class="val">"email"</span>
+    <span class="attr">id</span>=<span class="val">"email"</span>
+    <span class="attr">required</span>
+  <span class="tag">&gt;</span>
+  <span class="tag">&lt;button</span> <span class="attr">type</span>=<span class="val">"submit"</span><span class="tag">&gt;</span>
+    Ingresar
+  <span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;/form&gt;</span>
+                    </div>
+                </div>
+                <div class="code-card">
+                    <div class="code-card-header"><span class="dot"></span> CSS — Diseño</div>
+                    <div class="code-block">
+<span class="cmt">/* Variables de diseño */</span>
+<span class="sel">:root</span> {
+  <span class="prop">--color-primary</span>: <span class="num">#2563eb</span>;
+  <span class="prop">--radius</span>: <span class="num">10px</span>;
+}
+
+<span class="sel">.card</span> {
+  <span class="prop">display</span>: <span class="kw">grid</span>;
+  <span class="prop">gap</span>: <span class="num">16px</span>;
+  <span class="prop">padding</span>: <span class="num">24px</span>;
+  <span class="prop">border-radius</span>: <span class="kw">var</span>(<span class="prop">--radius</span>);
+  <span class="prop">background</span>: <span class="num">#1e2a42</span>;
+}
+
+<span class="sel">@media (max-width: 768px)</span> {
+  <span class="sel">.card</span> { <span class="prop">padding</span>: <span class="num">16px</span>; }
+}
+                    </div>
+                </div>
+                <div class="code-card">
+                    <div class="code-card-header"><span class="dot"></span> JavaScript — Lógica</div>
+                    <div class="code-block">
+<span class="cmt">// Validar formulario</span>
+<span class="kw">const</span> form =
+  document.<span class="fn">querySelector</span>(<span class="str">'form'</span>);
+
+form.<span class="fn">addEventListener</span>(
+  <span class="str">'submit'</span>,
+  (event) => {
+    event.<span class="fn">preventDefault</span>();
+    <span class="kw">const</span> email =
+      document.<span class="fn">querySelector</span>(
+        <span class="str">'#email'</span>
+      ).value;
+    <span class="kw">if</span> (!email) {
+      <span class="fn">alert</span>(<span class="str">'Ingresa tu correo'</span>);
+    }
+  }
+);
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HTML SEMÁNTICO -->
+        <section class="section-wrap">
+            <h2 class="section-title">HTML semántico vs. no semántico</h2>
+            <p class="section-sub">Usar etiquetas con significado real mejora la accesibilidad, el SEO y la legibilidad del código.</p>
+            <div class="semantic-grid">
+                <div class="semantic-box bad">
+                    <h4>❌ Sin semántica</h4>
+                    <div class="semantic-inner">
+<span class="bad-tag">&lt;div</span> <span class="neutral">class="header"&gt;</span>
+  <span class="bad-tag">&lt;div</span> <span class="neutral">class="logo"&gt;Logo&lt;/div&gt;</span>
+  <span class="bad-tag">&lt;div</span> <span class="neutral">class="nav"&gt;</span>
+    <span class="bad-tag">&lt;div&gt;</span><span class="neutral">Inicio&lt;/div&gt;</span>
+    <span class="bad-tag">&lt;div&gt;</span><span class="neutral">Nosotros&lt;/div&gt;</span>
+  <span class="bad-tag">&lt;/div&gt;</span>
+<span class="bad-tag">&lt;/div&gt;</span>
+<span class="bad-tag">&lt;div</span> <span class="neutral">class="content"&gt;</span>
+  <span class="bad-tag">&lt;div</span> <span class="neutral">class="title"&gt;</span>
+    Artículo
+  <span class="bad-tag">&lt;/div&gt;</span>
+<span class="bad-tag">&lt;/div&gt;</span>
+                    </div>
+                </div>
+                <div class="semantic-box good">
+                    <h4>✅ Con semántica</h4>
+                    <div class="semantic-inner">
+<span class="good-tag">&lt;header&gt;</span>
+  <span class="good-tag">&lt;a</span> <span class="neutral">href="/"&gt;Logo&lt;/a&gt;</span>
+  <span class="good-tag">&lt;nav&gt;</span>
+    <span class="good-tag">&lt;ul&gt;</span>
+      <span class="good-tag">&lt;li&gt;&lt;a</span> <span class="neutral">href="/"&gt;Inicio&lt;/a&gt;&lt;/li&gt;</span>
+      <span class="good-tag">&lt;li&gt;&lt;a</span> <span class="neutral">href="/about"&gt;Nosotros&lt;/a&gt;&lt;/li&gt;</span>
+    <span class="good-tag">&lt;/ul&gt;</span>
+  <span class="good-tag">&lt;/nav&gt;</span>
+<span class="good-tag">&lt;/header&gt;</span>
+<span class="good-tag">&lt;main&gt;</span>
+  <span class="good-tag">&lt;article&gt;</span>
+    <span class="good-tag">&lt;h1&gt;</span><span class="neutral">Artículo</span><span class="good-tag">&lt;/h1&gt;</span>
+  <span class="good-tag">&lt;/article&gt;</span>
+<span class="good-tag">&lt;/main&gt;</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="responsive-section">
+            <div>
+                <h2>Diseño responsivo</h2>
+                <p>Un sitio frontend bien construido se adapta a cualquier pantalla, desde un teléfono hasta un monitor grande, sin perder claridad ni usabilidad.</p>
+            </div>
+            <button class="demo-button" type="button">Probar interacción</button>
+        </section>
+
+        <!-- DISEÑO RESPONSIVO -->
+        <section class="section-wrap">
+            <h2 class="section-title">¿Cómo funciona el diseño responsivo?</h2>
+            <p class="section-sub">Con media queries en CSS, el mismo HTML se adapta visualmente a distintos dispositivos.</p>
+            <div class="responsive-diagram">
+                <div class="device-card">
+                    <div class="device-icon">📱</div>
+                    <h4>Móvil</h4>
+                    <p>Una sola columna, menú hamburguesa, tipografía más grande para leer con el pulgar.</p>
+                    <span class="device-badge">max-width: 768px</span>
+                </div>
+                <div class="device-card">
+                    <div class="device-icon">💻</div>
+                    <h4>Tablet</h4>
+                    <p>Dos columnas, navegación visible, más espacio para el contenido principal.</p>
+                    <span class="device-badge">768px – 1024px</span>
+                </div>
+                <div class="device-card">
+                    <div class="device-icon">🖥️</div>
+                    <h4>Escritorio</h4>
+                    <p>Múltiples columnas, barra lateral, contenido expandido aprovechando el espacio.</p>
+                    <span class="device-badge">min-width: 1024px</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- FRAMEWORKS -->
+        <section class="section-wrap">
+            <h2 class="section-title">Frameworks y librerías populares</h2>
+            <p class="section-sub">Una vez dominadas las bases (HTML, CSS, JS), los frameworks aceleran el desarrollo de aplicaciones complejas.</p>
+            <div class="frameworks-grid">
+                <div class="fw-card">
+                    <div class="fw-card-top"><span class="fw-badge fw-react">Re</span><h4>React</h4></div>
+                    <p>Librería de Meta para crear interfaces con componentes reutilizables. Es la más usada del mercado. Ideal para aplicaciones de gran escala con mucho estado dinámico.</p>
+                    <div class="fw-tags"><span class="fw-tag">Componentes</span><span class="fw-tag">Virtual DOM</span><span class="fw-tag">Hooks</span><span class="fw-tag">JSX</span></div>
+                </div>
+                <div class="fw-card">
+                    <div class="fw-card-top"><span class="fw-badge fw-vue">Vu</span><h4>Vue.js</h4></div>
+                    <p>Framework progresivo creado por Evan You. Muy fácil de aprender. Perfecto para proyectos medianos y para integrarse en sitios existentes.</p>
+                    <div class="fw-tags"><span class="fw-tag">Reactivo</span><span class="fw-tag">SFC</span><span class="fw-tag">Composition API</span></div>
+                </div>
+                <div class="fw-card">
+                    <div class="fw-card-top"><span class="fw-badge fw-angular">An</span><h4>Angular</h4></div>
+                    <p>Framework completo de Google basado en TypeScript. Incluye routing, formularios, HTTP y más. Popular en proyectos empresariales grandes.</p>
+                    <div class="fw-tags"><span class="fw-tag">TypeScript</span><span class="fw-tag">Full Framework</span><span class="fw-tag">DI</span></div>
+                </div>
+                <div class="fw-card">
+                    <div class="fw-card-top"><span class="fw-badge fw-svelte">Sv</span><h4>Svelte</h4></div>
+                    <p>Compilador que convierte componentes en JavaScript puro sin virtual DOM. Produce bundles más pequeños y rápidos. Ganando popularidad por su sintaxis limpia.</p>
+                    <div class="fw-tags"><span class="fw-tag">Compilado</span><span class="fw-tag">Sin Virtual DOM</span><span class="fw-tag">Rápido</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RENDIMIENTO -->
+        <section class="section-wrap" style="margin-bottom:56px;">
+            <h2 class="section-title">Rendimiento frontend</h2>
+            <p class="section-sub">Un sitio lento pierde usuarios. Estas prácticas mejoran el tiempo de carga y la experiencia percibida.</p>
+            <div class="perf-list">
+                <div class="perf-item"><span class="perf-num">1</span><div><h5>Optimizar imágenes</h5><p>Usar formatos modernos como WebP o AVIF, que pesan hasta 80% menos que JPEG sin perder calidad visible. Incluir <code style="color:#fbbf24;background:rgba(245,158,11,0.1);padding:1px 6px;border-radius:4px;">loading="lazy"</code> en imágenes fuera del área inicial.</p></div></div>
+                <div class="perf-item"><span class="perf-num">2</span><div><h5>Minificar CSS y JavaScript</h5><p>Eliminar espacios, comentarios y nombres largos en los archivos finales. Herramientas como Vite, Webpack o esbuild hacen esto automáticamente al construir el proyecto.</p></div></div>
+                <div class="perf-item"><span class="perf-num">3</span><div><h5>Cargar JavaScript al final del body</h5><p>Colocar las etiquetas <code style="color:#fbbf24;background:rgba(245,158,11,0.1);padding:1px 6px;border-radius:4px;">&lt;script&gt;</code> antes de <code style="color:#fbbf24;background:rgba(245,158,11,0.1);padding:1px 6px;border-radius:4px;">&lt;/body&gt;</code> o usar el atributo <code style="color:#fbbf24;background:rgba(245,158,11,0.1);padding:1px 6px;border-radius:4px;">defer</code> para no bloquear la renderización.</p></div></div>
+                <div class="perf-item"><span class="perf-num">4</span><div><h5>Usar caché del navegador</h5><p>Configurar los servidores para guardar en caché archivos CSS, JS e imágenes que no cambian frecuentemente. En visitas posteriores, el navegador los carga desde el disco local.</p></div></div>
+                <div class="perf-item"><span class="perf-num">5</span><div><h5>Reducir el número de peticiones HTTP</h5><p>Combinar archivos CSS pequeños en uno solo. Usar sprites de iconos o SVG inline en lugar de múltiples imágenes separadas. Cada petición al servidor agrega tiempo de espera.</p></div></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div><h2>Frontend UI UX</h2><p>Proyecto educativo sobre desarrollo frontend, experiencia de usuario, interfaz visual y paletas de colores.</p></div>
+            <div><h3>Tecnologías</h3><div class="tech-icons" aria-label="Tecnologias principales"><img src="../assets/icons/html.png" alt="HTML"><img src="../assets/icons/css.png" alt="CSS"><img src="../assets/icons/js.png" alt="JavaScript"></div></div>
+            <div><h3>Secciones</h3><p>Frontend, UX, UI, colores y contacto correctamente conectados con HTML, CSS y JavaScript.</p></div>
+            <div class="creators"><h3>Creadores</h3><p>Samuel Díaz, Kevin Turizo, César Cifuentes, Santiago Correa, Dylan Vera, Elkin Gutiérrez.</p></div>
+        </div>
+        <p class="footer-copy">2026 — Sitio web académico.</p>
+    </footer>
+    <script src="../js/frontend.js"></script>
+</body>
+</html>

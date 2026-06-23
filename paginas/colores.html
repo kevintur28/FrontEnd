@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colores · Frontend UI UX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/colores.css">
+    <style>
+        .section-wrap { width:min(1120px,calc(100% - 32px)); margin:48px auto 0; }
+        .section-title { font-size:clamp(1.5rem,3vw,2rem); font-weight:900; letter-spacing:-0.03em; color:#f1f5f9; margin:0 0 8px; }
+        .section-sub { color:#64748b; margin:0 0 28px; line-height:1.7; }
+
+        .wheel-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px; }
+        .wheel-card { padding:20px; border-radius:12px; border:1px solid rgba(59,69,99,0.4); background:rgba(14,22,42,0.8); }
+        .wheel-swatch { height:60px; border-radius:8px; margin-bottom:14px; display:flex; align-items:center; justify-content:center; gap:6px; }
+        .swatch-dot { width:24px; height:24px; border-radius:50%; border:2px solid rgba(255,255,255,0.2); }
+        .wheel-card h4 { color:#f1f5f9; margin:0 0 6px; font-size:0.95rem; }
+        .wheel-card p  { color:#64748b; margin:0; font-size:0.83rem; line-height:1.5; }
+
+        .psych-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:24px; }
+        .psych-item { display:flex; gap:14px; padding:16px; border-radius:10px; border:1px solid rgba(59,69,99,0.3); background:rgba(14,22,42,0.5); align-items:flex-start; }
+        .psych-color { width:44px; height:44px; min-width:44px; border-radius:10px; }
+        .psych-item h5 { color:#f1f5f9; margin:0 0 4px; font-size:0.9rem; }
+        .psych-item p  { color:#64748b; margin:0; font-size:0.82rem; line-height:1.5; }
+        .psych-tags { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
+        .psych-tag { padding:1px 7px; border-radius:20px; font-size:0.68rem; font-weight:700; background:rgba(255,255,255,0.07); color:#94a3b8; }
+
+        .gradient-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px; }
+        .gradient-card { border-radius:12px; overflow:hidden; border:1px solid rgba(59,69,99,0.4); }
+        .gradient-swatch { height:100px; }
+        .gradient-info { padding:14px 16px; background:rgba(14,22,42,0.9); }
+        .gradient-info h5   { color:#f1f5f9; margin:0 0 4px; font-size:0.88rem; }
+        .gradient-info code { color:#94a3b8; font-size:0.72rem; font-family:monospace; }
+
+        .proj-palettes { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:24px; }
+        .proj-card { border-radius:12px; border:1px solid rgba(59,69,99,0.4); overflow:hidden; }
+        .proj-header { padding:14px 18px; display:flex; gap:10px; align-items:center; }
+        .proj-swatches { display:flex; flex:1; gap:4px; }
+        .proj-swatch { flex:1; height:26px; border-radius:4px; }
+        .proj-body { padding:14px 18px 18px; background:rgba(14,22,42,0.7); }
+        .proj-body h5 { color:#f1f5f9; margin:0 0 4px; font-size:0.9rem; }
+        .proj-body p  { color:#64748b; margin:0; font-size:0.82rem; line-height:1.5; }
+
+        .mode-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:24px; }
+        .mode-card { border-radius:12px; border:1px solid rgba(59,69,99,0.4); overflow:hidden; }
+        .mode-card-top { padding:20px; display:flex; flex-direction:column; gap:10px; }
+        .dark-mode  { background:#0d1117; }
+        .light-mode { background:#f8fafc; }
+        .mode-title { font-weight:700; font-size:0.9rem; }
+        .dark-mode .mode-title  { color:#f1f5f9; }
+        .light-mode .mode-title { color:#1e293b; }
+        .dark-mode .mode-text   { color:#94a3b8; font-size:0.83rem; }
+        .mode-btn-demo { display:inline-block; padding:8px 16px; border-radius:7px; font-size:0.82rem; font-weight:700; width:fit-content; background:#2563eb; color:white; }
+        .mode-label { padding:10px 16px; font-size:0.75rem; font-weight:700; text-align:center; }
+        .dark-mode-label  { background:rgba(37,99,235,0.1); color:#60a5fa; }
+        .light-mode-label { background:rgba(37,99,235,0.08); color:#2563eb; }
+
+        @media(max-width:820px){ .wheel-grid,.gradient-grid,.proj-palettes,.mode-grid,.psych-grid{ grid-template-columns:1fr; } }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+    <nav class="navbar" aria-label="Navegacion principal">
+        <a class="brand" href="../index.html"><span class="brand-mark">F</span><span>Frontend UI UX</span></a>
+        <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <ul class="nav-menu">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="frontend.html">Frontend</a></li>
+            <li><a href="ux.html">UX</a></li>
+            <li><a href="ui.html">UI</a></li>
+            <li><a class="active" href="colores.html">Colores</a></li>
+        </ul>
+    </nav>
+    </header>
+
+    <main>
+        <section class="page-hero color-hero">
+            <div>
+                <p class="eyebrow">&#127912; Teoría del color</p>
+                <h1>Colores</h1>
+                <p>El color transmite emociones, crea identidad visual y mejora la legibilidad. Elegir bien una paleta es tan importante como elegir bien la tipografía o la estructura de una página.</p>
+            </div>
+        </section>
+
+        <section class="palette-section">
+            <article>
+                <h2>Paleta del proyecto</h2>
+                <p>Estos son los colores principales usados en este sitio. Cada uno cumple un rol específico: identidad, acción, fondo y texto.</p>
+            </article>
+            <div class="palette">
+                <span style="--color:#2563eb;"><strong>Primario</strong><small>#2563EB</small></span>
+                <span style="--color:#8b5cf6;"><strong>Secundario</strong><small>#8B5CF6</small></span>
+                <span style="--color:#f97316;"><strong>Acento</strong><small>#F97316</small></span>
+                <span style="--color:#070c18;"><strong>Fondo</strong><small>#070C18</small></span>
+                <span style="--color:#e2e8f0;"><strong>Texto</strong><small>#E2E8F0</small></span>
+            </div>
+        </section>
+
+        <section class="theory-section">
+            <h2>Tipos de combinaciones de color</h2>
+            <p>La teoría del color ofrece distintas formas de combinar tonos según el efecto que se busca lograr.</p>
+            <div class="example-palettes">
+                <div class="example-card">
+                    <div class="mini-palette">
+                        <span style="background:#2563eb;"></span><span style="background:#1d4ed8;"></span>
+                        <span style="background:#3b82f6;"></span><span style="background:#60a5fa;"></span><span style="background:#93c5fd;"></span>
+                    </div>
+                    <h3>Monocromática</h3>
+                    <p>Usa variaciones de tono y luminosidad de un mismo color. Genera armonía y sobriedad. Ideal para interfaces limpias y minimalistas.</p>
+                </div>
+                <div class="example-card">
+                    <div class="mini-palette">
+                        <span style="background:#2563eb;"></span><span style="background:#f97316;"></span>
+                        <span style="background:#2563eb;"></span><span style="background:#f97316;"></span><span style="background:#172033;"></span>
+                    </div>
+                    <h3>Complementaria</h3>
+                    <p>Combina colores opuestos en el círculo cromático. Genera contraste y energía visual. Muy usada para resaltar llamadas a la acción.</p>
+                </div>
+                <div class="example-card">
+                    <div class="mini-palette">
+                        <span style="background:#2563eb;"></span><span style="background:#8b5cf6;"></span>
+                        <span style="background:#06b6d4;"></span><span style="background:#14b8a6;"></span><span style="background:#172033;"></span>
+                    </div>
+                    <h3>Análoga</h3>
+                    <p>Usa colores vecinos en el círculo cromático. Genera armonía y transiciones suaves. La paleta de este sitio es un ejemplo de combinación análoga.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MÁS COMBINACIONES -->
+        <section class="section-wrap">
+            <h2 class="section-title">Más combinaciones del círculo cromático</h2>
+            <p class="section-sub">Además de las tres combinaciones clásicas, existen otras que permiten variedad sin perder equilibrio visual.</p>
+            <div class="wheel-grid">
+                <div class="wheel-card">
+                    <div class="wheel-swatch" style="background:rgba(37,99,235,0.1);"><span class="swatch-dot" style="background:#2563eb;"></span><span class="swatch-dot" style="background:#8b5cf6;"></span><span class="swatch-dot" style="background:#f97316;"></span></div>
+                    <h4>Triádica</h4>
+                    <p>Tres colores equidistantes en el círculo. Genera mucha variedad con equilibrio. Requiere cuidado para no saturar visualmente.</p>
+                </div>
+                <div class="wheel-card">
+                    <div class="wheel-swatch" style="background:rgba(139,92,246,0.1);"><span class="swatch-dot" style="background:#8b5cf6;"></span><span class="swatch-dot" style="background:#2563eb;"></span><span class="swatch-dot" style="background:#06b6d4;"></span><span class="swatch-dot" style="background:#f97316;"></span></div>
+                    <h4>Complementaria dividida</h4>
+                    <p>Un color primario más los dos vecinos de su complementario. Genera contraste sin la tensión fuerte de la complementaria pura.</p>
+                </div>
+                <div class="wheel-card">
+                    <div class="wheel-swatch" style="background:rgba(249,115,22,0.1);"><span class="swatch-dot" style="background:#f97316;"></span><span class="swatch-dot" style="background:#fbbf24;"></span><span class="swatch-dot" style="background:#2563eb;"></span><span class="swatch-dot" style="background:#1d4ed8;"></span></div>
+                    <h4>Tetrádica (cuadrada)</h4>
+                    <p>Cuatro colores en cuadrado sobre el círculo. Ofrece la mayor variedad de tonos. Requiere un color dominante claro para funcionar.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PSICOLOGÍA DEL COLOR -->
+        <section class="section-wrap">
+            <h2 class="section-title">Psicología del color</h2>
+            <p class="section-sub">Cada color evoca emociones y asociaciones culturales. Conocer estos significados ayuda a elegir colores que comuniquen el mensaje correcto en cada contexto.</p>
+            <div class="psych-grid">
+                <div class="psych-item"><div class="psych-color" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6);"></div><div><h5>Azul</h5><p>Transmite confianza, estabilidad y profesionalismo. El color más elegido en servicios financieros, tecnología y salud.</p><div class="psych-tags"><span class="psych-tag">Confianza</span><span class="psych-tag">Tecnología</span><span class="psych-tag">Calma</span></div></div></div>
+                <div class="psych-item"><div class="psych-color" style="background:linear-gradient(135deg,#dc2626,#ef4444);"></div><div><h5>Rojo</h5><p>Urgencia, energía y pasión. Se usa para promociones, alertas y botones de acción que requieren atención inmediata.</p><div class="psych-tags"><span class="psych-tag">Urgencia</span><span class="psych-tag">Energía</span><span class="psych-tag">Peligro</span></div></div></div>
+                <div class="psych-item"><div class="psych-color" style="background:linear-gradient(135deg,#16a34a,#22c55e);"></div><div><h5>Verde</h5><p>Naturaleza, crecimiento y éxito. Ideal para indicadores de confirmación, sostenibilidad y productos de bienestar.</p><div class="psych-tags"><span class="psych-tag">Éxito</span><span class="psych-tag">Naturaleza</span><span class="psych-tag">Salud</span></div></div></div>
+                <div class="psych-item"><div class="psych-color" style="background:linear-gradient(135deg,#d97706,#fbbf24);"></div><div><h5>Amarillo / Naranja</h5><p>Optimismo, creatividad y calidez. Muy efectivo para atraer atención sin la agresividad del rojo. Popular en apps de entretenimiento.</p><div class="psych-tags"><span class="psych-tag">Optimismo</span><span class="psych-tag">Creatividad</span><span class="psych-tag">Calidez</span></div></div></div>
+                <div class="psych-item"><div class="psych-color" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);"></div><div><h5>Púrpura</h5><p>Lujo, creatividad y espiritualidad. Muy usado en marcas de belleza, bienestar mental y productos premium de tecnología.</p><div class="psych-tags"><span class="psych-tag">Lujo</span><span class="psych-tag">Creatividad</span><span class="psych-tag">Misterio</span></div></div></div>
+                <div class="psych-item"><div class="psych-color" style="background:linear-gradient(135deg,#334155,#64748b);"></div><div><h5>Gris / Neutro</h5><p>Equilibrio, sofisticación y neutralidad. Es el pilar de toda paleta: permite que los colores principales resalten sin competencia.</p><div class="psych-tags"><span class="psych-tag">Elegancia</span><span class="psych-tag">Neutro</span><span class="psych-tag">Equilibrio</span></div></div></div>
+            </div>
+        </section>
+
+        <section class="color-types">
+            <article><h3>Primario</h3><p>El color de identidad principal de la marca. Aparece en logos, encabezados y elementos clave de navegación.</p></article>
+            <article><h3>Secundario</h3><p>Apoya al primario y aporta variedad sin competir por la atención del usuario. Aparece en elementos de menor jerarquía.</p></article>
+            <article><h3>Acento</h3><p>Se usa para llamar la atención: botones de acción, alertas, notificaciones y elementos interactivos clave.</p></article>
+            <article><h3>Neutro</h3><p>Fondos, textos secundarios y bordes. Da equilibrio visual y permite que el resto de colores resalten sin saturar.</p></article>
+        </section>
+
+        <!-- GRADIENTES -->
+        <section class="section-wrap">
+            <h2 class="section-title">Gradientes en diseño web</h2>
+            <p class="section-sub">Los gradientes añaden profundidad y dinamismo a las interfaces. Deben usarse con moderación y siempre manteniendo legibilidad sobre el texto que los cubre.</p>
+            <div class="gradient-grid">
+                <div class="gradient-card"><div class="gradient-swatch" style="background:linear-gradient(135deg,#2563eb,#7c3aed);"></div><div class="gradient-info"><h5>Azul → Púrpura</h5><code>linear-gradient(135deg, #2563eb, #7c3aed)</code></div></div>
+                <div class="gradient-card"><div class="gradient-swatch" style="background:linear-gradient(135deg,#f97316,#dc2626);"></div><div class="gradient-info"><h5>Naranja → Rojo</h5><code>linear-gradient(135deg, #f97316, #dc2626)</code></div></div>
+                <div class="gradient-card"><div class="gradient-swatch" style="background:linear-gradient(135deg,#06b6d4,#16a34a);"></div><div class="gradient-info"><h5>Cian → Verde</h5><code>linear-gradient(135deg, #06b6d4, #16a34a)</code></div></div>
+                <div class="gradient-card"><div class="gradient-swatch" style="background:linear-gradient(180deg,#0b1c38,#1a0d30,#0e4a5a);"></div><div class="gradient-info"><h5>Oscuro multicolor</h5><code>linear-gradient(180deg, #0b1c38, #1a0d30, #0e4a5a)</code></div></div>
+                <div class="gradient-card"><div class="gradient-swatch" style="background:radial-gradient(circle at 30% 50%,#7c3aed 0%,#0d1117 60%);"></div><div class="gradient-info"><h5>Radial (glow)</h5><code>radial-gradient(circle at 30% 50%, #7c3aed, #0d1117)</code></div></div>
+                <div class="gradient-card"><div class="gradient-swatch" style="background:conic-gradient(#2563eb,#8b5cf6,#f97316,#2563eb);"></div><div class="gradient-info"><h5>Cónico</h5><code>conic-gradient(#2563eb, #8b5cf6, #f97316, #2563eb)</code></div></div>
+            </div>
+        </section>
+
+        <!-- PALETAS POR TIPO DE PROYECTO -->
+        <section class="section-wrap">
+            <h2 class="section-title">Paletas según el tipo de proyecto</h2>
+            <p class="section-sub">La paleta de colores debe adaptarse al contexto y la audiencia de cada proyecto.</p>
+            <div class="proj-palettes">
+                <div class="proj-card">
+                    <div class="proj-header" style="background:rgba(37,99,235,0.08);"><div class="proj-swatches"><span class="proj-swatch" style="background:#2563eb;"></span><span class="proj-swatch" style="background:#1e293b;"></span><span class="proj-swatch" style="background:#f8fafc;"></span><span class="proj-swatch" style="background:#60a5fa;"></span></div></div>
+                    <div class="proj-body"><h5>💼 Corporativo / Finanzas</h5><p>Azules profundos, blancos y grises transmiten seriedad, confianza y estabilidad. Evitar colores brillantes que transmitan riesgo.</p></div>
+                </div>
+                <div class="proj-card">
+                    <div class="proj-header" style="background:rgba(16,185,129,0.08);"><div class="proj-swatches"><span class="proj-swatch" style="background:#10b981;"></span><span class="proj-swatch" style="background:#fbbf24;"></span><span class="proj-swatch" style="background:#f8fafc;"></span><span class="proj-swatch" style="background:#064e3b;"></span></div></div>
+                    <div class="proj-body"><h5>🌿 Ecología / Bienestar</h5><p>Verdes naturales, amarillos cálidos y tonos tierra. Comunican conexión con la naturaleza, salud y sustentabilidad.</p></div>
+                </div>
+                <div class="proj-card">
+                    <div class="proj-header" style="background:rgba(249,115,22,0.08);"><div class="proj-swatches"><span class="proj-swatch" style="background:#f97316;"></span><span class="proj-swatch" style="background:#ef4444;"></span><span class="proj-swatch" style="background:#1e293b;"></span><span class="proj-swatch" style="background:#fbbf24;"></span></div></div>
+                    <div class="proj-body"><h5>🛒 E-commerce / Retail</h5><p>Naranjas, rojos y amarillos crean urgencia y estimulan la acción de compra. Perfectos para botones de "Comprar ahora".</p></div>
+                </div>
+                <div class="proj-card">
+                    <div class="proj-header" style="background:rgba(139,92,246,0.08);"><div class="proj-swatches"><span class="proj-swatch" style="background:#7c3aed;"></span><span class="proj-swatch" style="background:#ec4899;"></span><span class="proj-swatch" style="background:#0d1117;"></span><span class="proj-swatch" style="background:#a78bfa;"></span></div></div>
+                    <div class="proj-body"><h5>🎮 Tecnología / Gaming</h5><p>Púrpuras, rosas y fondos oscuros transmiten modernidad, innovación y energía. Muy usados en marcas de gaming y startups tech.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODO OSCURO VS CLARO -->
+        <section class="section-wrap">
+            <h2 class="section-title">Modo oscuro vs. modo claro</h2>
+            <p class="section-sub">El modo oscuro reduce la fatiga visual en ambientes con poca luz. El modo claro es más legible en espacios muy iluminados. Un buen sistema de diseño soporta ambos.</p>
+            <div class="mode-grid">
+                <div class="mode-card">
+                    <div class="mode-card-top dark-mode">
+                        <p class="mode-title">🌙 Modo oscuro</p>
+                        <p class="dark-mode mode-text">Los fondos oscuros reducen la emisión de luz azul, lo que ayuda a reducir la fatiga ocular en ambientes de poca iluminación.</p>
+                        <span class="mode-btn-demo">Explorar ahora</span>
+                    </div>
+                    <div class="mode-label dark-mode-label">Fondo: #0d1117 · Texto: #f1f5f9 · Acento: #2563eb</div>
+                </div>
+                <div class="mode-card" style="border-color:rgba(226,232,240,0.3);">
+                    <div class="mode-card-top light-mode">
+                        <p class="mode-title" style="color:#1e293b;">☀️ Modo claro</p>
+                        <p style="color:#475569;font-size:0.83rem;">Los fondos claros son más legibles bajo luz solar directa. Preferido para lectura extendida de texto en pantallas con brillo alto.</p>
+                        <span class="mode-btn-demo">Explorar ahora</span>
+                    </div>
+                    <div class="mode-label light-mode-label">Fondo: #f8fafc · Texto: #1e293b · Acento: #2563eb</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="exercise-section">
+            <div class="exercise-copy">
+                <h2>¿Por qué importa el contraste?</h2>
+                <p>Un texto con poco contraste frente a su fondo es difícil de leer, especialmente para personas con baja visión. El estándar WCAG exige un mínimo de 4.5:1 para texto normal.</p>
+                <div class="score-box good">
+                    <strong>Ejemplo accesible (ratio 7:1)</strong>
+                    <span>Texto blanco sobre fondo oscuro. Alto contraste, perfectamente legible para todos los usuarios, incluyendo personas con baja visión.</span>
+                </div>
+            </div>
+            <div class="score-box bad">
+                <strong>Ejemplo no accesible (ratio 1.5:1)</strong>
+                <span>Texto y fondo de tonos muy similares, prácticamente ilegible. Falla el estándar WCAG AA y excluye a muchos usuarios.</span>
+            </div>
+        </section>
+
+        <section class="palette-tool">
+            <form class="color-form" id="paletteForm">
+                <h2>Crea tu paleta</h2>
+                <label for="primaryColor">Primario<input type="color" id="primaryColor" value="#2563eb"></label>
+                <label for="secondaryColor">Secundario<input type="color" id="secondaryColor" value="#8b5cf6"></label>
+                <label for="accentColor">Acento<input type="color" id="accentColor" value="#f97316"></label>
+                <label for="textColor">Texto<input type="color" id="textColor" value="#e2e8f0"></label>
+                <label for="backgroundColor">Fondo<input type="color" id="backgroundColor" value="#070c18"></label>
+                <button type="button" id="evaluatePalette">Evaluar paleta</button>
+            </form>
+            <div>
+                <div class="preview-card" id="previewCard">
+                    <div class="preview-top"><span>Etiqueta</span><button type="button">Acción</button></div>
+                    <h3>Vista previa</h3>
+                    <p>Así se vería un componente real usando los colores que elegiste arriba.</p>
+                    <a href="#">Enlace de ejemplo</a>
+                </div>
+                <div class="contrast-box" id="scoreBox">
+                    <h2>Resultado</h2>
+                    <p>Ajusta los colores para evaluar tu paleta.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div><h2>Frontend UI UX</h2><p>Proyecto educativo sobre desarrollo frontend, experiencia de usuario, interfaz visual y paletas de colores.</p></div>
+            <div><h3>Tecnologías</h3><div class="tech-icons" aria-label="Tecnologias principales"><img src="../assets/icons/html.png" alt="HTML"><img src="../assets/icons/css.png" alt="CSS"><img src="../assets/icons/js.png" alt="JavaScript"></div></div>
+            <div><h3>Secciones</h3><p>Frontend, UX, UI, colores y contacto correctamente conectados con HTML, CSS y JavaScript.</p></div>
+            <div class="creators"><h3>Creadores</h3><p>Samuel Díaz, Kevin Turizo, César Cifuentes, Santiago Correa, Dylan Vera, Elkin Gutiérrez.</p></div>
+        </div>
+        <p class="footer-copy">2026 — Sitio web académico.</p>
+    </footer>
+    <script src="../js/colores.js"></script>
+</body>
+</html>

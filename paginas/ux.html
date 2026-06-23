@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UX · Frontend UI UX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/ux.css">
+    <style>
+        .section-wrap { width:min(1120px,calc(100% - 32px)); margin:48px auto 0; }
+        .section-title { font-size:clamp(1.5rem,3vw,2rem); font-weight:900; letter-spacing:-0.03em; color:#f1f5f9; margin:0 0 8px; }
+        .section-sub { color:#64748b; margin:0 0 28px; line-height:1.7; }
+
+        .diamond-wrap { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; margin-top:24px; border-radius:12px; overflow:hidden; }
+        .diamond-phase { padding:24px 18px; text-align:center; }
+        .diamond-phase:nth-child(1){ background:rgba(139,92,246,0.12); }
+        .diamond-phase:nth-child(2){ background:rgba(139,92,246,0.22); }
+        .diamond-phase:nth-child(3){ background:rgba(20,184,166,0.12); }
+        .diamond-phase:nth-child(4){ background:rgba(20,184,166,0.22); }
+        .diamond-icon { font-size:2rem; margin-bottom:8px; }
+        .diamond-phase h4 { color:#f1f5f9; margin:0 0 8px; font-size:0.95rem; }
+        .diamond-phase p  { color:#64748b; margin:0; font-size:0.82rem; line-height:1.5; }
+
+        .persona-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:24px; }
+        .persona-card { border-radius:12px; border:1px solid rgba(59,69,99,0.5); background:rgba(14,22,42,0.9); overflow:hidden; }
+        .persona-header { padding:18px 20px 14px; display:flex; gap:14px; align-items:center; border-bottom:1px solid rgba(59,69,99,0.4); }
+        .persona-avatar { width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.5rem; }
+        .persona-card:nth-child(1) .persona-avatar { background:rgba(139,92,246,0.15); }
+        .persona-card:nth-child(2) .persona-avatar { background:rgba(20,184,166,0.15); }
+        .persona-name { color:#f1f5f9; font-weight:700; margin:0 0 2px; }
+        .persona-role { color:#64748b; font-size:0.82rem; margin:0; }
+        .persona-body { padding:16px 20px; }
+        .persona-row  { display:flex; gap:8px; margin-bottom:10px; align-items:flex-start; }
+        .persona-label { font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#475569; min-width:80px; margin-top:2px; }
+        .persona-value { color:#94a3b8; font-size:0.85rem; line-height:1.5; }
+        .persona-tags  { display:flex; flex-wrap:wrap; gap:5px; margin-top:12px; }
+        .persona-tag   { padding:2px 8px; border-radius:20px; font-size:0.72rem; font-weight:700; background:rgba(37,99,235,0.1); color:#93c5fd; border:1px solid rgba(37,99,235,0.2); }
+
+        .heuristics-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:24px; }
+        .heuristic-item  { padding:16px; border-radius:10px; border:1px solid rgba(59,69,99,0.4); background:rgba(14,22,42,0.6); display:flex; gap:12px; }
+        .heuristic-num   { font-size:1.4rem; font-weight:900; color:rgba(139,92,246,0.4); min-width:36px; line-height:1; }
+        .heuristic-item h5 { color:#f1f5f9; margin:0 0 4px; font-size:0.9rem; }
+        .heuristic-item p  { color:#64748b; margin:0; font-size:0.82rem; line-height:1.5; }
+
+        .empathy-map  { display:grid; grid-template-columns:1fr 1fr; gap:2px; margin-top:24px; border-radius:12px; overflow:hidden; border:1px solid rgba(59,69,99,0.4); }
+        .empathy-quad { padding:24px; }
+        .empathy-quad:nth-child(1){ background:rgba(139,92,246,0.1); }
+        .empathy-quad:nth-child(2){ background:rgba(20,184,166,0.1); }
+        .empathy-quad:nth-child(3){ background:rgba(249,115,22,0.1); }
+        .empathy-quad:nth-child(4){ background:rgba(37,99,235,0.1); }
+        .empathy-quad h4 { margin:0 0 10px; display:flex; gap:8px; align-items:center; color:#f1f5f9; font-size:0.95rem; }
+        .empathy-quad ul { margin:0; padding-left:18px; color:#94a3b8; font-size:0.85rem; line-height:1.8; }
+
+        .journey-map { margin-top:24px; overflow-x:auto; }
+        .journey-table { width:100%; border-collapse:collapse; min-width:640px; }
+        .journey-table th { padding:12px 14px; background:rgba(139,92,246,0.12); color:#c4b5fd; font-size:0.82rem; text-align:left; font-weight:700; border:1px solid rgba(59,69,99,0.3); }
+        .journey-table td { padding:12px 14px; border:1px solid rgba(59,69,99,0.3); color:#94a3b8; font-size:0.83rem; line-height:1.5; background:rgba(14,22,42,0.6); vertical-align:top; }
+        .journey-table tr:first-child th:first-child { background:rgba(14,22,42,0.9); color:#475569; }
+        .emotion-bar { display:flex; gap:4px; align-items:center; }
+        .emotion-dot { width:10px; height:10px; border-radius:50%; }
+
+        @media(max-width:820px){ .diamond-wrap{ grid-template-columns:repeat(2,1fr); } .persona-grid,.heuristics-grid,.empathy-map{ grid-template-columns:1fr; } }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+    <nav class="navbar" aria-label="Navegacion principal">
+        <a class="brand" href="../index.html"><span class="brand-mark">F</span><span>Frontend UI UX</span></a>
+        <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <ul class="nav-menu">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="frontend.html">Frontend</a></li>
+            <li><a class="active" href="ux.html">UX</a></li>
+            <li><a href="ui.html">UI</a></li>
+            <li><a href="colores.html">Colores</a></li>
+        </ul>
+    </nav>
+    </header>
+
+    <main>
+        <section class="page-hero ux-hero">
+            <div>
+                <p class="eyebrow">&#129504; Experiencia de usuario</p>
+                <h1>UX</h1>
+                <p>UX (User Experience) estudia cómo se siente una persona al usar un producto digital. Busca que cada tarea sea fácil, eficiente, clara y libre de fricciones, desde el primer clic hasta el resultado final.</p>
+            </div>
+        </section>
+
+        <section class="ux-layout">
+            <article>
+                <h2>¿Qué es UX?</h2>
+                <p>UX es el diseño centrado en las necesidades, expectativas y limitaciones de las personas que usan un producto. No se trata solo de cómo se ve algo, sino de cómo funciona: si el usuario entiende qué hacer, completa sus tareas sin confusión y sale satisfecho de la experiencia.</p>
+                <p>Un buen diseño UX se construye investigando a los usuarios reales, definiendo sus problemas, proponiendo soluciones e iterando con pruebas constantes.</p>
+                <h3>Proceso de diseño UX</h3>
+                <div class="timeline">
+                    <div><span>1</span><p><strong>Empatizar:</strong> investigar necesidades y comportamientos reales del usuario mediante entrevistas, observación y encuestas.</p></div>
+                    <div><span>2</span><p><strong>Definir:</strong> identificar con claridad el problema que se debe resolver, usando los datos recolectados.</p></div>
+                    <div><span>3</span><p><strong>Idear:</strong> proponer soluciones y flujos posibles para el problema sin restricciones iniciales.</p></div>
+                    <div><span>4</span><p><strong>Prototipar:</strong> construir versiones simples y rápidas de la solución para poder evaluarlas.</p></div>
+                    <div><span>5</span><p><strong>Testear:</strong> validar el prototipo con usuarios reales y ajustar basándose en sus reacciones.</p></div>
+                </div>
+            </article>
+            <aside>
+                <h2>Pilares del UX</h2>
+                <ul>
+                    <li>Utilidad: el producto resuelve un problema real.</li>
+                    <li>Usabilidad: las tareas se completan con facilidad.</li>
+                    <li>Accesibilidad: todas las personas pueden usarlo.</li>
+                    <li>Satisfacción: la experiencia se percibe como agradable.</li>
+                    <li>Credibilidad: el usuario confía en el producto.</li>
+                    <li>Valor: el producto aporta algo significativo.</li>
+                </ul>
+            </aside>
+        </section>
+
+        <!-- DOUBLE DIAMOND -->
+        <section class="section-wrap">
+            <h2 class="section-title">Modelo Double Diamond</h2>
+            <p class="section-sub">El Double Diamond es el proceso de diseño más reconocido en UX. Divide el trabajo en cuatro fases alternas de apertura y cierre de ideas.</p>
+            <div class="diamond-wrap">
+                <div class="diamond-phase"><div class="diamond-icon">🔍</div><h4>Descubrir</h4><p>Investigar al usuario y su contexto. Recoger datos sin filtrar ni juzgar.</p></div>
+                <div class="diamond-phase"><div class="diamond-icon">🎯</div><h4>Definir</h4><p>Analizar los datos y enfocar el problema real a resolver.</p></div>
+                <div class="diamond-phase"><div class="diamond-icon">💡</div><h4>Desarrollar</h4><p>Generar ideas y prototipos para explorar posibles soluciones.</p></div>
+                <div class="diamond-phase"><div class="diamond-icon">✅</div><h4>Entregar</h4><p>Probar, refinar y lanzar la solución validada con usuarios reales.</p></div>
+            </div>
+        </section>
+
+        <!-- USER PERSONAS -->
+        <section class="section-wrap">
+            <h2 class="section-title">User Personas</h2>
+            <p class="section-sub">Un User Persona es un perfil ficticio que representa a un tipo real de usuario. Ayuda al equipo a tomar decisiones de diseño pensando en personas concretas, no en usuarios abstractos.</p>
+            <div class="persona-grid">
+                <div class="persona-card">
+                    <div class="persona-header">
+                        <div class="persona-avatar">👩‍💻</div>
+                        <div><p class="persona-name">Valentina, 26 años</p><p class="persona-role">Diseñadora gráfica junior</p></div>
+                    </div>
+                    <div class="persona-body">
+                        <div class="persona-row"><span class="persona-label">Objetivo</span><span class="persona-value">Crear portafolios digitales atractivos sin saber programar.</span></div>
+                        <div class="persona-row"><span class="persona-label">Frustración</span><span class="persona-value">Los tutoriales son demasiado técnicos y confusos para ella.</span></div>
+                        <div class="persona-row"><span class="persona-label">Dispositivo</span><span class="persona-value">MacBook y iPhone. Usa principalmente Safari.</span></div>
+                        <div class="persona-tags"><span class="persona-tag">Figma</span><span class="persona-tag">Instagram</span><span class="persona-tag">No-code</span></div>
+                    </div>
+                </div>
+                <div class="persona-card">
+                    <div class="persona-header">
+                        <div class="persona-avatar">👨‍🎓</div>
+                        <div><p class="persona-name">Mateo, 19 años</p><p class="persona-role">Estudiante de ingeniería</p></div>
+                    </div>
+                    <div class="persona-body">
+                        <div class="persona-row"><span class="persona-label">Objetivo</span><span class="persona-value">Aprender frontend para conseguir su primera práctica laboral.</span></div>
+                        <div class="persona-row"><span class="persona-label">Frustración</span><span class="persona-value">No sabe por dónde empezar: hay demasiadas opciones.</span></div>
+                        <div class="persona-row"><span class="persona-label">Dispositivo</span><span class="persona-value">PC con Windows. Usa Chrome y VS Code.</span></div>
+                        <div class="persona-tags"><span class="persona-tag">YouTube</span><span class="persona-tag">GitHub</span><span class="persona-tag">Discord</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="principles">
+            <h2>Principios clave</h2>
+            <div class="principle-grid">
+                <article><h2>Centrado en el usuario</h2><p>Toda decisión de diseño parte de observar y entender a quien realmente usará el producto, no de suposiciones internas del equipo.</p></article>
+                <article><h3>Consistencia</h3><p>Los patrones de navegación y comportamiento se mantienen iguales en todo el sitio para no confundir al usuario.</p></article>
+                <article><h3>Reducción de carga cognitiva</h3><p>Se simplifican las decisiones y los pasos necesarios para completar una tarea. Menos opciones = menos confusión.</p></article>
+                <article><h3>Retroalimentación clara</h3><p>El sistema siempre comunica qué está pasando: cargando, error, éxito o confirmación de una acción.</p></article>
+            </div>
+        </section>
+
+        <!-- HEURÍSTICAS DE NIELSEN -->
+        <section class="section-wrap">
+            <h2 class="section-title">Las 10 Heurísticas de Nielsen</h2>
+            <p class="section-sub">Jakob Nielsen definió en 1994 los 10 principios fundamentales de usabilidad. Son la referencia estándar para evaluar si una interfaz es usable.</p>
+            <div class="heuristics-grid">
+                <div class="heuristic-item"><span class="heuristic-num">01</span><div><h5>Visibilidad del estado del sistema</h5><p>El sistema siempre debe informar al usuario qué está pasando, mediante retroalimentación apropiada y en tiempo razonable.</p></div></div>
+                <div class="heuristic-item"><span class="heuristic-num">02</span><div><h5>Coincidencia con el mundo real</h5><p>El sistema debe hablar el idioma del usuario, con palabras, frases y conceptos familiares para ellos.</p></div></div>
+                <div class="heuristic-item"><span class="heuristic-num">03</span><div><h5>Control y libertad del usuario</h5><p>Los usuarios eligen funciones por error y necesitan "salida de emergencia" sin diálogos extensos.</p></div></div>
+                <div class="heuristic-item"><span class="heuristic-num">04</span><div><h5>Consistencia y estándares</h5><p>Los usuarios no deben preguntarse si distintas palabras, situaciones o acciones significan lo mismo.</p></div></div>
+                <div class="heuristic-item"><span class="heuristic-num">05</span><div><h5>Prevención de errores</h5><p>Mejor que un buen mensaje de error es un diseño cuidadoso que evite que el problema ocurra en primer lugar.</p></div></div>
+                <div class="heuristic-item"><span class="heuristic-num">06</span><div><h5>Reconocimiento antes que recuerdo</h5><p>Minimizar la carga de memoria del usuario haciendo visibles objetos, acciones y opciones relevantes.</p></div></div>
+                <div class="heuristic-item"><span class="heuristic-num">07</span><div><h5>Flexibilidad y eficiencia de uso</h5><p>Los aceleradores (atajos) permiten a usuarios expertos hacer tareas frecuentes más rápido sin afectar a novatos.</p></div></div>
+                <div class="heuristic-item"><span class="heuristic-num">08</span><div><h5>Diseño estético y minimalista</h5><p>Los diálogos no deben contener información irrelevante. Cada elemento extra compite con los importantes.</p></div></div>
+                <div class="heuristic-item"><span class="heuristic-num">09</span><div><h5>Ayuda a reconocer y recuperar errores</h5><p>Los mensajes de error deben expresarse en lenguaje simple, indicar el problema y sugerir una solución.</p></div></div>
+                <div class="heuristic-item"><span class="heuristic-num">10</span><div><h5>Ayuda y documentación</h5><p>Aunque lo ideal es no necesitar documentación, cuando existe debe ser fácil de buscar y orientada a la tarea.</p></div></div>
+            </div>
+        </section>
+
+        <!-- MAPA DE EMPATÍA -->
+        <section class="section-wrap">
+            <h2 class="section-title">Mapa de empatía</h2>
+            <p class="section-sub">El mapa de empatía ayuda al equipo a ponerse en el lugar del usuario analizando cuatro dimensiones de su experiencia. Ejemplo para Valentina, diseñadora gráfica.</p>
+            <div class="empathy-map">
+                <div class="empathy-quad"><h4>🧠 Piensa y siente</h4><ul><li>Quiere que su portafolio transmita profesionalismo</li><li>Teme que su trabajo no sea suficientemente bueno</li><li>Le da miedo el código, le parece complicado</li></ul></div>
+                <div class="empathy-quad"><h4>👁️ Ve</h4><ul><li>Portafolios impresionantes de diseñadores senior</li><li>Tutoriales en YouTube muy técnicos</li><li>Sus amigos usando herramientas no-code</li></ul></div>
+                <div class="empathy-quad"><h4>👄 Dice y hace</h4><ul><li>Pregunta en grupos de Slack cómo empezar</li><li>Intenta copiar ejemplos de código sin entenderlos</li><li>Usa plantillas gratuitas de Figma como punto de partida</li></ul></div>
+                <div class="empathy-quad"><h4>👂 Oye</h4><ul><li>"Necesitas aprender React para conseguir trabajo"</li><li>"Primero aprende bien HTML y CSS básico"</li><li>"Webflow es suficiente para diseñadoras"</li></ul></div>
+            </div>
+        </section>
+
+        <section class="ux-infographic">
+            <div class="section-heading">
+                <h2>El camino del usuario</h2>
+                <p>Cada interacción se puede mapear como un recorrido con etapas claras, donde el objetivo es minimizar la fricción y maximizar la claridad.</p>
+            </div>
+            <div class="process-map">
+                <article><span>01</span><h3>Descubrimiento</h3><p>El usuario encuentra el producto y entiende qué ofrece en los primeros segundos.</p></article>
+                <article><span>02</span><h3>Exploración</h3><p>Navega por las secciones buscando lo que necesita, guiado por la jerarquía visual.</p></article>
+                <article><span>03</span><h3>Acción</h3><p>Completa la tarea principal: comprar, registrarse, enviar un formulario o leer contenido.</p></article>
+                <article><span>04</span><h3>Retención</h3><p>Una buena experiencia hace que el usuario regrese y recomiende el producto.</p></article>
+            </div>
+        </section>
+
+        <!-- JOURNEY MAP -->
+        <section class="section-wrap">
+            <h2 class="section-title">Mapa de viaje del usuario (Journey Map)</h2>
+            <p class="section-sub">El Journey Map visualiza la experiencia completa de un usuario al interactuar con un producto, identificando momentos de frustración y oportunidades de mejora.</p>
+            <div class="journey-map">
+                <table class="journey-table">
+                    <thead>
+                        <tr>
+                            <th>Etapa</th>
+                            <th>Descubrimiento</th>
+                            <th>Registro</th>
+                            <th>Primer uso</th>
+                            <th>Uso frecuente</th>
+                            <th>Recomendación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th>Acción</th>
+                            <td>Busca en Google "cómo crear portafolio"</td>
+                            <td>Rellena el formulario de registro</td>
+                            <td>Explora las plantillas disponibles</td>
+                            <td>Actualiza su portafolio con nuevos proyectos</td>
+                            <td>Comparte el enlace con posibles clientes</td>
+                        </tr>
+                        <tr>
+                            <th>Emoción</th>
+                            <td><div class="emotion-bar"><span class="emotion-dot" style="background:#fbbf24;"></span> Neutral</div></td>
+                            <td><div class="emotion-bar"><span class="emotion-dot" style="background:#f87171;"></span> Frustración</div></td>
+                            <td><div class="emotion-bar"><span class="emotion-dot" style="background:#fbbf24;"></span> Curiosidad</div></td>
+                            <td><div class="emotion-bar"><span class="emotion-dot" style="background:#4ade80;"></span> Satisfacción</div></td>
+                            <td><div class="emotion-bar"><span class="emotion-dot" style="background:#4ade80;"></span> Orgullo</div></td>
+                        </tr>
+                        <tr>
+                            <th>Punto de dolor</th>
+                            <td>Hay demasiados resultados, no sabe cuál elegir</td>
+                            <td>El formulario pide demasiados datos</td>
+                            <td>Las plantillas no se parecen al anuncio</td>
+                            <td>El editor es lento al guardar</td>
+                            <td>El enlace no se ve bien en móvil</td>
+                        </tr>
+                        <tr>
+                            <th>Oportunidad</th>
+                            <td>Mejorar el SEO y descripción del producto</td>
+                            <td>Reducir campos al mínimo necesario</td>
+                            <td>Mostrar demos más reales y fieles</td>
+                            <td>Optimizar el rendimiento del editor</td>
+                            <td>Garantizar vista responsiva por defecto</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="ux-examples">
+            <article>
+                <h2>Buen UX</h2>
+                <ul>
+                    <li>Formularios cortos que solo piden información necesaria.</li>
+                    <li>Mensajes de error claros que explican cómo corregir el problema.</li>
+                    <li>Navegación predecible con menos de tres clics para cualquier sección.</li>
+                    <li>Carga progresiva que muestra algo útil mientras espera.</li>
+                    <li>Confirmación visual inmediata al completar una acción.</li>
+                </ul>
+            </article>
+            <article>
+                <h2>Mal UX</h2>
+                <ul>
+                    <li>Procesos de compra con pasos innecesarios o confusos.</li>
+                    <li>Botones poco claros sobre qué acción van a ejecutar.</li>
+                    <li>Falta de retroalimentación al enviar un formulario o cargar datos.</li>
+                    <li>Pantallas bloqueadas por publicidad sin botón de cierre claro.</li>
+                    <li>Mensajes de error genéricos como "Ha ocurrido un error".</li>
+                </ul>
+            </article>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div><h2>Frontend UI UX</h2><p>Proyecto educativo sobre desarrollo frontend, experiencia de usuario, interfaz visual y paletas de colores.</p></div>
+            <div><h3>Tecnologías</h3><div class="tech-icons" aria-label="Tecnologias principales"><img src="../assets/icons/html.png" alt="HTML"><img src="../assets/icons/css.png" alt="CSS"><img src="../assets/icons/js.png" alt="JavaScript"></div></div>
+            <div><h3>Secciones</h3><p>Frontend, UX, UI, colores y contacto correctamente conectados con HTML, CSS y JavaScript.</p></div>
+            <div class="creators"><h3>Creadores</h3><p>Samuel Díaz, Kevin Turizo, César Cifuentes, Santiago Correa, Dylan Vera, Elkin Gutiérrez.</p></div>
+        </div>
+        <p class="footer-copy">2026 — Sitio web académico.</p>
+    </footer>
+    <script src="../js/ux.js"></script>
+</body>
+</html>
